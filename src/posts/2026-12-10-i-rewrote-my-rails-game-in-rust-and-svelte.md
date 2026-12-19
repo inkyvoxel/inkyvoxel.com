@@ -32,17 +32,23 @@ Claude did a great job of it. It started by turning the existing browser tests i
 
 The data didn't move at all. Rust just read the same SQLite file Rails was using, so if it all went wrong I could have put Rails straight back.
 
+I kept Kamal from the Rails setup too, as I like how it deploys to my VM.
+
 ## Rails was good
 
 Development was fast, and there were no compile times.
 
 More than that, Rails is how I found out what the game is. It kept the code clean. MVC and plain old objects helped me work out what the concepts in the game actually were, and the Rust version copied a lot of that structure. I don't think I'd have ended up with something this tidy if I'd started in Rust.
 
+Last time I said I find Ruby easier to read than Go, and that's still true. But as the game matured and I trusted Claude more, I read less of the code, so it stopped mattering. A lot of new content (monsters, items, zones) is added via YAML files anyway, which is a pattern from the Rails version that survived the rewrite.
+
 ## Rust is good, mostly
 
 It's fast and it barely uses any resources, which was the whole point.
 
 The downside is compile times. I didn't think I'd mind, but it does occasionally get annoying.
+
+So why not Go, or even back to [Go Spark](/go-spark-a-go-and-sqlite-web-app-template)? Go would have been a big step up from Ruby too, but Rust is generally a bit faster and lighter on memory, and I wanted every bit of performance I could get. I do miss Go's quick compile times though.
 
 ## Svelte is nice too
 
