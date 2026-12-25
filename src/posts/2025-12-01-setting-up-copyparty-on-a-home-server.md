@@ -10,9 +10,9 @@ If you're following along, this post builds on the previous ones, assuming you'v
 
 For reference, here are the earlier posts that led to this point:
 
-1. [Using an old laptop as a home server](/using-an-old-laptop-as-a-home-server): Getting the laptop ready to act as a server.
-2. [How to add an SSD to your home server](/how-to-add-an-ssd-to-your-home-server): Adding extra storage space.
-3. [How to secure Ubuntu Server](/how-to-secure-ubuntu-server): Hardening the server with a firewall and automatic updates, which also applies to VPS setups.
+1. [Using an old laptop as a home server](/using-an-old-laptop-as-a-home-server/): Getting the laptop ready to act as a server.
+2. [How to add an SSD to your home server](/how-to-add-an-ssd-to-your-home-server/): Adding extra storage space.
+3. [How to secure Ubuntu Server](/how-to-secure-ubuntu-server/): Hardening the server with a firewall and automatic updates, which also applies to VPS setups.
 
 My main goal was to create a place to store family photos, videos, and documents, replacing a Nextcloud instance I'd been running on a Hetzner VPS. Nextcloud has worked well, but the monthly costs were adding up, to the point where I could have bought a decent home server by now!
 

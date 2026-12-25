@@ -6,10 +6,10 @@ tags: [self-hosting, linux]
 
 Last year I turned an old Dell Inspiron laptop into a home server, and wrote up each step as I went:
 
-1. [Using an old laptop as a home server](/using-an-old-laptop-as-a-home-server): Getting the laptop ready to act as a server.
-2. [How to add an SSD to your home server](/how-to-add-an-ssd-to-your-home-server): Adding an encrypted 4TB SSD for data.
-3. [How to secure Ubuntu Server](/how-to-secure-ubuntu-server): Firewall, SSH hardening and automatic updates.
-4. [Setting up Copyparty on a home server](/setting-up-copyparty-on-a-home-server): File hosting, and the painful job of organising 20 years of photos.
+1. [Using an old laptop as a home server](/using-an-old-laptop-as-a-home-server/): Getting the laptop ready to act as a server.
+2. [How to add an SSD to your home server](/how-to-add-an-ssd-to-your-home-server/): Adding an encrypted 4TB SSD for data.
+3. [How to secure Ubuntu Server](/how-to-secure-ubuntu-server/): Firewall, SSH hardening and automatic updates.
+4. [Setting up Copyparty on a home server](/setting-up-copyparty-on-a-home-server/): File hosting, and the painful job of organising 20 years of photos.
 
 This summer I rebuilt the whole thing on Debian 13, replaced Copyparty with [Immich](https://immich.app/), and finally sorted out backups and monitoring. It took from August to October, mostly in evenings.
 
@@ -17,7 +17,7 @@ The interesting part wasn't the rebuild. It was discovering that 2,156 of my 45,
 
 ## Why Debian
 
-Nothing was wrong with Ubuntu Server 24.04. I wanted a smaller base, no snaps, and I'd just been [getting Debian working nicely on my Framework laptop](/getting-the-fingerprint-reader-working-on-framework-13-and-debian), so it was fresh in my head.
+Nothing was wrong with Ubuntu Server 24.04. I wanted a smaller base, no snaps, and I'd just been [getting Debian working nicely on my Framework laptop](/getting-the-fingerprint-reader-working-on-framework-13-and-debian/), so it was fresh in my head.
 
 Almost everything from the three older posts carried over unchanged. These are the bits that didn't.
 
@@ -65,7 +65,7 @@ sudo nano /etc/ssh/sshd_config.d/10-hardening.conf
 
 ### Smaller things
 
-- Debian's installer has no "import SSH key from GitHub" option. [Use `ssh-copy-id` instead](/how-to-copy-an-ssh-key-to-a-new-linux-machine).
+- Debian's installer has no "import SSH key from GitHub" option. [Use `ssh-copy-id` instead](/how-to-copy-an-ssh-key-to-a-new-linux-machine/).
 - No Ubuntu Pro, no Livepatch, no `do-release-upgrade`, no snaps. I didn't miss any of them.
 
 ## Bringing back the encrypted disk without wiping it

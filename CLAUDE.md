@@ -56,11 +56,11 @@ The `post` tag is automatically applied to all posts via `src/posts/posts.json` 
 
 ### Tags
 
-Tags appear on posts and are aggregated into tag pages. `src/tags.liquid` renders the tag index at `/tags/`; `src/tag-list.liquid` uses Eleventy pagination over `collections` to generate one page per tag at `/tags/<tag-name>/` (the `all` and `post` collections are filtered out). Hyphens in tag names are replaced with spaces in the display.
+Tags appear on posts and are aggregated into tag pages. `src/tags.liquid` renders the tag index at `/tags/`; `src/tag-list.liquid` uses Eleventy pagination over `collections.tagList` to generate one page per tag at `/tags/<tag-name>/`. `tagList` is a custom collection in `.eleventy.js`: the sorted names of every tag used by a post, without the internal `post` tag. Hyphens in tag names are replaced with spaces in the display.
 
 ### Eleventy config (`/.eleventy.js`)
 
-Custom filters: `readableDate` (→ "dd MMMM, yyyy"), `isoDate` (→ ISO 8601), `keys` (Object.keys). Atom feed is generated at `/feed.atom` for the 10 most recent posts.
+Custom filters: `readableDate` (→ "dd MMMM, yyyy", in UTC), `isoDate` (→ ISO 8601). Custom collection: `tagList`. Internal links must end with a trailing slash (`/about/`, not `/about`) — the slashless form costs a redirect. Atom feed is generated at `/feed.atom` for the 10 most recent posts.
 
 ### Security headers
 

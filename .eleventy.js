@@ -1,32 +1,34 @@
-import fs from "node:fs/promises";
-import path from "node:path";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
-import { DateTime } from "luxon";
+import siteData from "./src/_data/site.json" with { type: "json" };
 
-async function loadSiteData() {
-	const dataPath = path.resolve("./src/_data/site.json");
-	const jsonData = await fs.readFile(dataPath, "utf8");
-	return JSON.parse(jsonData);
-}
+export default function (eleventyConfig) {
+	// Post dates are UTC midnight, so format in UTC whatever the build machine's zone.
+	eleventyConfig.addFilter("readableDate", (dateObj) =>
+		dateObj
+			.toLocaleDateString("en-GB", {
+				day: "2-digit",
+				month: "long",
+				year: "numeric",
+				timeZone: "UTC",
+			})
+			.replace(/ (\d{4})$/, ", $1"),
+	);
 
-export default async function (eleventyConfig) {
-	eleventyConfig.addFilter("readableDate", (dateObj) => {
-		return DateTime.fromJSDate(dateObj).toFormat("dd LLLL, yyyy");
+	eleventyConfig.addFilter("isoDate", (dateObj) => dateObj.toISOString());
+
+	// Sorted names of every tag used by a post, without the internal "post" tag.
+	eleventyConfig.addCollection("tagList", (collectionApi) => {
+		const tags = collectionApi
+			.getFilteredByTag("post")
+			.flatMap((post) => post.data.tags);
+		return [...new Set(tags)].filter((tag) => tag !== "post").sort();
 	});
 
-	eleventyConfig.addFilter("isoDate", (dateObj) => {
-		return DateTime.fromJSDate(dateObj).toISO();
+	eleventyConfig.addPassthroughCopy({
+		"./src/robots.txt": "/robots.txt",
+		"./src/assets": "/assets",
+		"./src/_headers": "_headers",
 	});
-
-	eleventyConfig.addFilter("keys", (obj) => {
-		return Object.keys(obj);
-	});
-
-	eleventyConfig.addPassthroughCopy({ "./src/robots.txt": "/robots.txt" });
-	eleventyConfig.addPassthroughCopy({ "./src/assets": "/assets" });
-	eleventyConfig.addPassthroughCopy({ "./src/_headers": "_headers" });
-
-	const siteData = await loadSiteData();
 
 	eleventyConfig.addPlugin(feedPlugin, {
 		type: "atom",
@@ -51,6 +53,5 @@ export default async function (eleventyConfig) {
 		dir: {
 			input: "src",
 		},
-		passthroughFileCopy: true,
 	};
 }

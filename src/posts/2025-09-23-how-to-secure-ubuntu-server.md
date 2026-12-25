@@ -28,7 +28,7 @@ dpkg-reconfigure --priority=low unattended-upgrades
 systemctl enable unattended-upgrades
 ```
 
-This won't reboot your server. You'll need to occasionally SSH on and reboot it to apply the latest kernel updates. I wrote a previous post explaining [how to safely reboot a Linux server](/how-to-reboot-a-linux-server).
+This won't reboot your server. You'll need to occasionally SSH on and reboot it to apply the latest kernel updates. I wrote a previous post explaining [how to safely reboot a Linux server](/how-to-reboot-a-linux-server/).
 
 ## Create a non-root user with sudo privileges
 

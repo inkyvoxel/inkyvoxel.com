@@ -1,5 +1,4 @@
 ---
-title: "Mark Brady's Blog: Software Engineering and More"
 description: I am a software engineer who writes about software engineering, cybersecurity, platform engineering, DevSecOps, Linux and self-hosting.
 layout: layout.liquid
 pagination:
@@ -7,14 +6,17 @@ pagination:
     size: 5
     alias: posts
     reverse: true
+eleventyComputed:
+    title: "Mark Brady's Blog: Software Engineering and More{% if pagination.pageNumber > 0 %} – Page {{ pagination.pageNumber | plus: 1 }}{% endif %}"
 ---
 <section>
+  {% if pagination.pageNumber == 0 %}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Blog",
-      "name": "{{ title }}",
-      "description": "{{ description }}",
+      "name": {{ title | json }},
+      "description": {{ description | json }},
       "url": "{{ site.url }}",
       "author": {
         "@type": "Person",
@@ -22,12 +24,13 @@ pagination:
       }
     }
   </script>
+  {% endif %}
   <h1>
     Mark Brady's Blog:<br>
     Software Engineering and More 🚀
   </h1>
   <p>
-    Welcome to my website! I write about various <a href="/tags">topics</a>, including software engineering,
+    Welcome to my website! I write about various <a href="/tags/">topics</a>, including software engineering,
     cybersecurity, platform engineering, DevSecOps, Linux and self-hosting.
   </p>
   <p>You can subscribe to future posts using the <a href="/feed.atom">feed</a>.</p>

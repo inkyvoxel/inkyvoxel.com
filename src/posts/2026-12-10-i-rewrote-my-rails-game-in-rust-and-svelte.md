@@ -4,7 +4,7 @@ description: A quick update on Embershard, which has gone from Ruby on Rails to 
 tags: [software-engineering]
 ---
 
-Back in August I wrote about [swapping my own Go template for Ruby on Rails](/i-swapped-my-go-template-for-ruby-on-rails) to build my game, Embershard. I finished that post by saying I was sticking with Rails.
+Back in August I wrote about [swapping my own Go template for Ruby on Rails](/i-swapped-my-go-template-for-ruby-on-rails/) to build my game, Embershard. I finished that post by saying I was sticking with Rails.
 
 So, about that. The game is now a Rust backend with a Svelte frontend, and all of the Rails code is gone.
 
@@ -48,7 +48,7 @@ It's fast and it barely uses any resources, which was the whole point.
 
 The downside is compile times. I didn't think I'd mind, but it does occasionally get annoying.
 
-So why not Go, or even back to [Go Spark](/go-spark-a-go-and-sqlite-web-app-template)? Go would have been a big step up from Ruby too, but Rust is generally a bit faster and lighter on memory, and I wanted every bit of performance I could get. I do miss Go's quick compile times though.
+So why not Go, or even back to [Go Spark](/go-spark-a-go-and-sqlite-web-app-template/)? Go would have been a big step up from Ruby too, but Rust is generally a bit faster and lighter on memory, and I wanted every bit of performance I could get. I do miss Go's quick compile times though.
 
 ## Svelte is nice too
 

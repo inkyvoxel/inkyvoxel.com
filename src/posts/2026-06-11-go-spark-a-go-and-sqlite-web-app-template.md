@@ -35,7 +35,7 @@ The philosophy is explicit code over framework magic. When something goes wrong,
 
 Security was the part I cared about most, and honestly the part I learnt the most from building.
 
-Passwords are hashed with **Argon2id**, using the OWASP Password Storage Cheat Sheet's recommended minimum parameters as defaults (19 MiB memory, 2 iterations). If you've read my post on [password hashing in 2026](/password-hashing-in-2026), you'll know why I wouldn't settle for anything less in a new project.
+Passwords are hashed with **Argon2id**, using the OWASP Password Storage Cheat Sheet's recommended minimum parameters as defaults (19 MiB memory, 2 iterations). If you've read my post on [password hashing in 2026](/password-hashing-in-2026/), you'll know why I wouldn't settle for anything less in a new project.
 
 On top of that:
 

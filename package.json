@@ -2,11 +2,9 @@
 	"name": "inkyvoxel.com",
 	"version": "1.0.0",
 	"description": "Blog for Mark Brady.",
-	"main": "index.js",
 	"type": "module",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1",
-		"build": "npx @11ty/eleventy"
+		"build": "eleventy"
 	},
 	"keywords": [],
 	"author": "Mark Brady <hello@inkyvoxel.com> (https://www.inkyvoxel.com)",
@@ -14,7 +12,6 @@
 	"devDependencies": {
 		"@11ty/eleventy": "^3.2.0",
 		"@11ty/eleventy-plugin-rss": "^4.0.1",
-		"@biomejs/biome": "2.6.12",
-		"luxon": "^3.7.2"
+		"@biomejs/biome": "2.6.12"
 	}
 }

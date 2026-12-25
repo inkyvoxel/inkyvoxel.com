@@ -4,7 +4,7 @@ description: Exploring the evolution of password hashing from MD5 to bcrypt to A
 tags: [cybersecurity, software-engineering]
 ---
 
-Cryptographic failures remain a critical risk in web applications, ranking as #4 in the OWASP Top 10 (2025). In my previous post on the [OWASP Top 10 (2025)](/owasp-top-10-2025), I highlighted how weak encryption and poor key management can lead to data breaches. This post dives deeper into one common pitfall: insecure password hashing.
+Cryptographic failures remain a critical risk in web applications, ranking as #4 in the OWASP Top 10 (2025). In my previous post on the [OWASP Top 10 (2025)](/owasp-top-10-2025/), I highlighted how weak encryption and poor key management can lead to data breaches. This post dives deeper into one common pitfall: insecure password hashing.
 
 When was the last time you checked your hashing algorithms? With the rise of AI-assisted coding and rapid development cycles, it's easy to overlook outdated practices. This post traces the evolution of password hashing, from the broken MD5 approach to bcrypt's improvements, and finally to Argon2 as today's best practice.
 

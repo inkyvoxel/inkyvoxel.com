@@ -6,7 +6,7 @@ tags: [cybersecurity]
 
 {% include 'disclaimer.liquid' %}
 
-In my previous post on the [OWASP Top 10 2025](/owasp-top-10-2025), I discussed how Broken Access Control remains the number one security risk for web applications. This vulnerability occurs when access controls are poorly enforced, allowing users to act outside their intended permissions. It can lead to unauthorised disclosure, modification, or destruction of data.
+In my previous post on the [OWASP Top 10 2025](/owasp-top-10-2025/), I discussed how Broken Access Control remains the number one security risk for web applications. This vulnerability occurs when access controls are poorly enforced, allowing users to act outside their intended permissions. It can lead to unauthorised disclosure, modification, or destruction of data.
 
 This post provides practical tips for software engineers to prevent Broken Access Control. I'll also cover detection techniques for bug hunters, pentesters, and curious engineers who want to test their own applications (you're doing that, right? 🤓).
 

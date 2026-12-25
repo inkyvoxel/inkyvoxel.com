@@ -18,7 +18,7 @@ The same thing can leak through password reset forms ("no account found for that
 
 On its own, knowing that an email has an account isn't the end of the world. But it's a useful first step for an attacker. Once they know an account exists, they can target it with credential stuffing, password spraying, or phishing. It also leaks information you probably didn't mean to share, for example, knowing that a specific person uses a particular service.
 
-It's the kind of thing that sits under Authentication Failures in the [OWASP Top 10 (2025)](/owasp-top-10-2025): not a dramatic vulnerability by itself, but worth closing off where you reasonably can.
+It's the kind of thing that sits under Authentication Failures in the [OWASP Top 10 (2025)](/owasp-top-10-2025/): not a dramatic vulnerability by itself, but worth closing off where you reasonably can.
 
 ## Making responses neutral
 

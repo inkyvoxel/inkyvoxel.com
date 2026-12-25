@@ -8,8 +8,8 @@ type: article
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "{{ title }}",
-        "description": "{{ description }}",
+        "headline": {{ title | json }},
+        "description": {{ description | json }},
         "author": {
           "@type": "Person",
           "name": "Mark Brady"
@@ -34,7 +34,7 @@ type: article
       {% for tag in tags %}
         {% unless tag == 'post' %}
           <li>
-            <a href="/tags/{{ tag }}">{{ tag | replace: '-', ' ' }}</a>
+            <a href="/tags/{{ tag | slugify }}/">{{ tag | replace: '-', ' ' }}</a>
           </li>
         {% endunless %}
       {% endfor %}

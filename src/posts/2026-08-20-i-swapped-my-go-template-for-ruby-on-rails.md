@@ -4,7 +4,7 @@ description: After building Go Spark as my web app starter template, I rebuilt m
 tags: [software-engineering]
 ---
 
-Back in June I wrote about [Go Spark](/go-spark-a-go-and-sqlite-web-app-template), my own web app starter template with all the bells and whistles I thought I'd need to build a web app. Auth, two-factor, passkeys, background jobs, Docker deployment. The whole foundation, ready to go.
+Back in June I wrote about [Go Spark](/go-spark-a-go-and-sqlite-web-app-template/), my own web app starter template with all the bells and whistles I thought I'd need to build a web app. Auth, two-factor, passkeys, background jobs, Docker deployment. The whole foundation, ready to go.
 
 Then I had an idea for an idle game, and Go Spark was finally getting used for something real. That was the plan, anyway.
 

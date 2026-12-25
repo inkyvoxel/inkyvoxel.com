@@ -14,7 +14,7 @@ These days a lot of my focus is on platform engineering and DevSecOps — buildi
 
 Security is another passion of mine. I enjoy finding, exploiting, and fixing vulnerabilities in web applications.
 
-Linux is my daily driver, and I am comfortable using it to solve all kinds of problems. I relish the challenge of self-hosting applications on virtual private servers, and even [old laptops](/using-an-old-laptop-as-a-home-server).
+Linux is my daily driver, and I am comfortable using it to solve all kinds of problems. I relish the challenge of self-hosting applications on virtual private servers, and even [old laptops](/using-an-old-laptop-as-a-home-server/).
 
 I've made some games that you can play on [itch.io](https://inkyvoxel.itch.io/), and I would love to build more in the future! Gaming is what got me into software engineering in the first place.
 

@@ -4,11 +4,11 @@ description: How I added an encrypted SSD to my home server. Step-by-step instal
 tags: [self-hosting, linux]
 ---
 
-After converting an old laptop into a home server [recently](/using-an-old-laptop-as-a-home-server), there was one major thing that was bothering me. The laptop originally had two drives: a smaller SSD where Ubuntu Server was installed, and an ageing 1TB 2.5" HDD that was not only slow, but it was also incredibly loud. I could hear it scratching away in the background, which was not ideal.
+After converting an old laptop into a home server [recently](/using-an-old-laptop-as-a-home-server/), there was one major thing that was bothering me. The laptop originally had two drives: a smaller SSD where Ubuntu Server was installed, and an ageing 1TB 2.5" HDD that was not only slow, but it was also incredibly loud. I could hear it scratching away in the background, which was not ideal.
 
 To keep the setup quiet and snappy, I picked up a new 4TB 2.5" SSD to replace the old hard drive. For a home server that will be on 24/7, it felt like a worthwhile investment. The new SSD has more storage space, has less noise, less heat, lower power draw and (I hope) better reliability.
 
-> **Update (October 2026):** Only follow this guide on a **blank** drive. The `luksFormat` and `mkfs.ext4` steps below create a new encrypted volume and a new filesystem, which destroys anything already on the disk. If you are re-following this after reinstalling the OS, and the drive still holds data you want, see [Rebuilding my home server on Debian 13](/rebuilding-my-home-server-on-debian) instead. That post also covers two fixes to the `crypttab` and `fstab` lines further down: using a keyfile rather than a second passphrase prompt, and adding `nofail` so a failed unlock doesn't strand the boot in an emergency shell.
+> **Update (October 2026):** Only follow this guide on a **blank** drive. The `luksFormat` and `mkfs.ext4` steps below create a new encrypted volume and a new filesystem, which destroys anything already on the disk. If you are re-following this after reinstalling the OS, and the drive still holds data you want, see [Rebuilding my home server on Debian 13](/rebuilding-my-home-server-on-debian/) instead. That post also covers two fixes to the `crypttab` and `fstab` lines further down: using a keyfile rather than a second passphrase prompt, and adding `nofail` so a failed unlock doesn't strand the boot in an emergency shell.
 
 ## Steps I followed
 

@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Mark Brady">
     <meta name="generator" content="Eleventy">
-    <title>{{ title }}</title>
-    <meta name="description" content="{{ description }}">
-    <meta property="og:title" content="{{ title }}">
-    <meta property="og:description" content="{{ description }}">
+    <title>{{ title | escape }}</title>
+    <meta name="description" content="{{ description | escape }}">
+    <meta property="og:title" content="{{ title | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
     <meta property="og:type" content="{{ type | default: 'website' }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <meta property="og:site_name" content="{{ site.title }}">
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{{ title }}">
-    <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:title" content="{{ title | escape }}">
+    <meta name="twitter:description" content="{{ description | escape }}">
     <meta name="twitter:site" content="@inkyvoxel">
     <meta name="twitter:creator" content="@inkyvoxel">
     <meta name="theme-color" content="#000">
@@ -93,6 +95,11 @@
       pre code {
         padding: 2px;
         overflow-x: auto;
+        background-color: #dcdde1;
+        border: 2px solid #718093;
+        box-shadow: -2px 2px 0 #718093;
+        border-radius: 10px;
+        color: var(--dark);
       }
 
       pre code {
@@ -104,15 +111,6 @@
         vertical-align: bottom;
         white-space: normal;
         margin-top: 5px;
-      }
-
-      code,
-      pre code {
-        background-color: #dcdde1;
-        border: 2px solid #718093;
-        box-shadow: -2px 2px 0 #718093;
-        border-radius: 10px;
-        color: var(--dark);
       }
 
       h1 {
@@ -190,6 +188,12 @@
         }
       }
 
+      @media (prefers-reduced-motion: reduce) {
+        .voxel {
+          animation: none;
+        }
+      }
+
       .disclaimer {
         background-color: #fbe8e4;
         border: 2px solid #8e2710;
@@ -258,20 +262,20 @@
 
   <body>
     <header>
-      <span class="voxel">
-        <div class="face front"></div>
-        <div class="face back"></div>
-        <div class="face right"></div>
-        <div class="face left"></div>
-        <div class="face top"></div>
-        <div class="face bottom"></div>
+      <span class="voxel" aria-hidden="true">
+        <span class="face front"></span>
+        <span class="face back"></span>
+        <span class="face right"></span>
+        <span class="face left"></span>
+        <span class="face top"></span>
+        <span class="face bottom"></span>
       </span>
       <nav>
         <ul>
           <li><a href="/">HOME</a></li>
-          <li><a href="/about">ABOUT</a></li>
-          <li><a href="/archives">ARCHIVES</a></li>
-          <li><a href="/tags">TAGS</a></li>
+          <li><a href="/about/">ABOUT</a></li>
+          <li><a href="/archives/">ARCHIVES</a></li>
+          <li><a href="/tags/">TAGS</a></li>
         </ul>
       </nav>
     </header>
@@ -281,7 +285,7 @@
     </main>
 
     <footer>
-      <p>&copy; 2026 MARK BRADY. ALL RIGHTS RESERVED.</p>
+      <p>&copy; {{ "now" | date: "%Y" }} MARK BRADY. ALL RIGHTS RESERVED.</p>
     </footer>
   </body>
 </html>
